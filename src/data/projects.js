@@ -1,4 +1,4 @@
-import awgImg from "../assets/images/awg.png";
+import awgImg from "../assets/images/awg.webp";
 import portfolioImg from "../assets/images/portfolio.png";
 import novoImg from "../assets/images/novo.png";
 

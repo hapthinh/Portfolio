@@ -4,7 +4,7 @@ import styles from './ProjectCard.module.scss';
 function ProjectCard({ project }) {
   return (
     <article className={styles.card}>
-      <img src={project.image} alt={project.title} className={styles.image} />
+      <img src={project.image} alt={project.title} className={styles.image} loading="lazy" decoding="async" />
 
       <div className={styles.body}>
         <div className={styles.tags}>

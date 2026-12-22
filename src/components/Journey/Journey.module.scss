@@ -1,13 +1,13 @@
 .experience-card {
-  background: #0b1220;
-  border: 1px solid #00e5ff;
+  background: var(--panel-bg);
+  border: 1px solid var(--accent);
   border-radius: 12px;
   padding: 24px;
-  color: #e6edf3;
-  min-width: 800px;
+  color: var(--text-main);
+  width: 100%;
 
   margin: 20px auto;
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+  box-shadow: var(--panel-shadow);
 
   .card-header {
     display: flex;
@@ -22,14 +22,14 @@
     }
 
     .company {
-      color: #00e5ff;
+      color: var(--accent);
       font-size: 14px;
     }
   }
 
   .description {
     margin: 16px 0;
-    color: #9aa4b2;
+    color: var(--text-soft);
     font-size: 15px;
   }
 
@@ -41,22 +41,16 @@
     .skill {
       padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      background: rgba(0, 229, 255, 0.05);
-      color: #00e5ff;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--accent);
       font-size: 14px;
       transition: all 0.2s ease;
 
       &:hover {
-        background: rgba(0, 229, 255, 0.15);
+        border-color: var(--accent);
         transform: translateY(-2px);
       }
     }
-  }
-}
-
-@media (max-width: 768px) {
-  .experience-card {
-    min-width: 250px;
   }
 }

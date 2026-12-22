@@ -9,8 +9,10 @@ import BackToTop from "./components/BackToTop/BackToTop";
 import "./assets/styles/global.scss";
 import MyJourney from "./sections/MyJourney/MyJourney";
 import LiquidLoader from "./components/LiquidLoader/LiquidLoader";
+import { useTheme } from "./hooks/useTheme";
 
 function App() {
+  const { theme, toggleTheme } = useTheme();
   const [showNavbar, setShowNavbar] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -37,10 +39,10 @@ function App() {
     <LiquidLoader onFinish={() => setLoading(false)} />
   ) : (
     <>
-      {showNavbar && <Navbar />}
+      {showNavbar && <Navbar theme={theme} onToggleTheme={toggleTheme} />}
 
       <main>
-        <Hero />
+        <Hero theme={theme} onToggleTheme={toggleTheme} />
         <About />
         <Skills />
         <Projects />

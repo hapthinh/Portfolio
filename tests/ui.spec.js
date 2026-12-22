@@ -54,3 +54,37 @@ test("back to top only appears after scrolling", async ({ page }) => {
   await page.evaluate(() => scrollTo(0, 700));
   await expect(button).toBeVisible();
 });
+
+test("saved dark palette and theme switch work in the hero", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("theme", "light"));
+  await page.reload();
+  await page.getByRole("status", { name: "Loading portfolio" }).waitFor({ state: "detached" });
+
+  const toggle = page.getByRole("switch", { name: "Dark mode" });
+  await expect(page.locator("body")).toHaveClass("light");
+  await expect(toggle).toBeChecked();
+
+  await toggle.focus();
+  await page.keyboard.press("Space");
+  await expect(toggle).not.toBeChecked();
+  await expect(page.locator("body")).not.toHaveClass("light");
+});
+
+test("journey cards stay inside their container on tablet", async ({ page }) => {
+  for (const width of [769, 820]) {
+    await page.setViewportSize({ width, height: 1100 });
+    const boxes = await page.locator("#journey .container").evaluate((container) => {
+      const outer = container.getBoundingClientRect();
+      return [...container.querySelectorAll('[class*="experience-card"]')].map((card) => {
+        const box = card.getBoundingClientRect();
+        return { left: box.left - outer.left, right: outer.right - box.right };
+      });
+    });
+
+    expect(boxes).toHaveLength(2);
+    for (const box of boxes) {
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeGreaterThanOrEqual(0);
+    }
+  }
+});

@@ -6,8 +6,8 @@ export default function LiquidLoader({ onFinish }) {
   const [hide, setHide] = useState(false);
 
   useEffect(() => {
-    const hideTimer = setTimeout(() => setHide(true), 2100);
-    const finishTimer = setTimeout(() => onFinish?.(), 2500);
+    const hideTimer = setTimeout(() => setHide(true), 550);
+    const finishTimer = setTimeout(() => onFinish?.(), 850);
 
     return () => {
       clearTimeout(hideTimer);
@@ -21,7 +21,7 @@ export default function LiquidLoader({ onFinish }) {
       role="status"
       aria-label="Loading portfolio"
       animate={hide ? { opacity: 0 } : { opacity: 1 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
     >
       <div className={styles.capybaraLoader} aria-hidden="true">
         <div className={styles.capybara}>

@@ -11,7 +11,7 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 
-function Navbar() {
+function Navbar({ theme, onToggleTheme }) {
   const [active, setActive] = useState("about");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -69,7 +69,7 @@ function Navbar() {
         </nav>
 
         <div className={styles.controls}>
-          <ThemeToggle />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"
             className={styles.menuButton}

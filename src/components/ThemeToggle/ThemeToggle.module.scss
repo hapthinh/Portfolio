@@ -1,11 +1,22 @@
 .themeToggle {
-  list-style: none;
+  position: relative;
   display: flex;
   align-items: center;
 }
 
-#hideCheckbox {
-  display: none;
+.checkbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkbox:focus-visible + .toggle {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .toggle {
@@ -172,20 +183,20 @@
   right: 26px;
 }
 
-#hideCheckbox:checked + .toggle {
+.checkbox:checked + .toggle {
   background: var(--toggle-bg-dark);
 }
 
-#hideCheckbox:checked + .toggle .toggleButton {
+.checkbox:checked + .toggle .toggleButton {
   transform: translateX(46px);
   background: var(--moon-color);
 }
 
-#hideCheckbox:checked + .toggle .crater {
+.checkbox:checked + .toggle .crater {
   opacity: 1;
 }
 
-#hideCheckbox:checked + .toggle .star {
+.checkbox:checked + .toggle .star {
   opacity: 1;
   transform: scale(1);
 }
@@ -201,7 +212,7 @@
     height: 24px;
   }
 
-  #hideCheckbox:checked + .toggle .toggleButton {
+  .checkbox:checked + .toggle .toggleButton {
     transform: translateX(28px);
   }
 
