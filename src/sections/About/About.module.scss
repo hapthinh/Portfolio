@@ -23,6 +23,31 @@
   font-size: 18px;
   line-height: 1;
   box-shadow: inset 0 0 18px rgba(73, 255, 214, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+
+    .icon {
+      animation: wiggle 0.6s ease-in-out;
+    }
+  }
+}
+
+.icon {
+  display: inline-flex;
+}
+
+@keyframes wiggle {
+  25% { transform: rotate(-16deg) scale(1.25); }
+  60% { transform: rotate(14deg) scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trait:hover .icon {
+    animation: none;
+  }
 }
 
 .textBox {
@@ -36,7 +61,7 @@
     text-shadow: var(--accent-glow);
   }
 
-  p:first-child::first-letter {
+  > :first-child p::first-letter {
     font-size: 72px;
     font-weight: 700;
     color: var(--accent);

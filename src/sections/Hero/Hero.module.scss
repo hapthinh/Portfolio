@@ -5,18 +5,30 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-top: 72px;
+  padding: 72px 0 150px;
+  overflow: hidden;
   background: var(--hero-bg);
   transition: background 0.3s ease;
 }
 
 .themeToggle {
   position: absolute;
+  z-index: 2;
   top: 16px;
   right: max(16px, calc((100% - 1200px) / 2));
 }
 
 .content {
+  position: relative;
+  z-index: 1;
+  // Lets the mouse reach the capybara behind the text block.
+  pointer-events: none;
+
+  h1,
+  a {
+    pointer-events: auto;
+  }
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -41,6 +53,76 @@ h1 {
   -webkit-text-stroke: 2px var(--hero-name);
 }
 
+.word {
+  display: inline-block;
+  white-space: nowrap;
+
+  & + & {
+    margin-left: 0.28em;
+  }
+}
+
+.letterDrop,
+.letter {
+  display: inline-block;
+}
+
+// A band of colour runs through the outlined name every few seconds.
+.letter {
+  animation: fillWave 6s ease-in-out infinite;
+  animation-delay: calc(2s + var(--order) * 0.09s);
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+
+  &:hover {
+    animation: none;
+    color: var(--hero-name);
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}
+
+.wave {
+  display: inline-block;
+  transform-origin: 70% 75%;
+  animation: waveHand 2.6s ease-in-out infinite 1s;
+}
+
+.role {
+  white-space: nowrap;
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--hero-name);
+  animation: blink 1s steps(1) infinite;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes fillWave {
+  0%, 22%, 100% { color: transparent; }
+  9% { color: var(--hero-name); }
+}
+
+@keyframes waveHand {
+  0%, 50%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(18deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
 @keyframes floatUpDown {
   0% {
     transform: translateY(0);
@@ -63,5 +145,18 @@ h1 {
   .role {
     color: var(--text-main);
     font-size: 24px;
+  }
+
+  .role {
+    font-size: clamp(17px, 5.4vw, 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollDown,
+  .letter,
+  .wave,
+  .caret {
+    animation: none;
   }
 }

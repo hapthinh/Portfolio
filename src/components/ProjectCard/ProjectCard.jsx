@@ -1,10 +1,13 @@
 import { FaGithub, FaLaptop } from 'react-icons/fa';
+import TiltCard from '../TiltCard/TiltCard';
 import styles from './ProjectCard.module.scss';
 
 function ProjectCard({ project }) {
   return (
-    <article className={styles.card}>
-      <img src={project.image} alt={project.title} className={styles.image} loading="lazy" decoding="async" />
+    <TiltCard className={styles.card}>
+      <div className={styles.frame}>
+        <img src={project.image} alt={project.title} className={styles.image} loading="lazy" decoding="async" />
+      </div>
 
       <div className={styles.body}>
         <div className={styles.tags}>
@@ -37,7 +40,7 @@ function ProjectCard({ project }) {
           )}
         </div>
       </div>
-    </article>
+    </TiltCard>
   );
 }
 

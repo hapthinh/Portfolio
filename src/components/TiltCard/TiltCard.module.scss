@@ -1,0 +1,27 @@
+.tilt {
+  position: relative;
+  height: 100%;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    border-color: var(--primary);
+  }
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--light-x, 50%) var(--light-y, 50%),
+    color-mix(in srgb, var(--primary) 26%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+
+  .tilt:hover > & {
+    opacity: 1;
+  }
+}

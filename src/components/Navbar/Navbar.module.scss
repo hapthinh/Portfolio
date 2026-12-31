@@ -28,6 +28,7 @@
   gap: 32px;
 
   a {
+    position: relative;
     font-size: 20px;
     font-weight: 600;
     transition: color $transition;
@@ -40,6 +41,14 @@
 
 .active {
   color: var(--link);
+}
+
+.underline {
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--link);
 }
 
 .controls {
@@ -101,6 +110,10 @@
       border-radius: 8px;
       font-size: 16px;
     }
+  }
+
+  .underline {
+    display: none;
   }
 
   .menuButton {

@@ -26,6 +26,9 @@ body {
   --navbar-bg: rgba(248, 250, 252, 0.8);
   --card-bg: #ffffff;
   --border-color: rgba(15, 23, 42, 0.16);
+  --section-alt: color-mix(in srgb, var(--primary) 10%, var(--page-bg));
+  --hill-back: #a3dccf;
+  --hill-middle: #6fc6a3;
 }
 
 body.light {
@@ -46,6 +49,13 @@ body.light {
   --navbar-bg: rgba(52, 60, 68, 0.82);
   --card-bg: #3f4750;
   --border-color: rgba(255, 255, 255, 0.15);
+  --hill-back: #24525f;
+  --hill-middle: #1d4145;
+}
+
+// Scroll-linked effects measure their offsets against the document.
+html {
+  position: relative;
 }
 
 #root {
@@ -72,5 +82,26 @@ main {
 }
 
 .section:nth-child(even) {
-  background: color-mix(in srgb, var(--primary) 10%, var(--page-bg));
+  background: var(--section-alt);
+}
+
+// Theme switch: useTheme animates a circle on the new snapshot, so the default cross-fade is off
+// and elements must not run their own colour transitions underneath it.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-changing main,
+.theme-changing body,
+.theme-changing section,
+.theme-changing section * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

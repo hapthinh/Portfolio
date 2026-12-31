@@ -1,0 +1,22 @@
+.track {
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  pointer-events: none;
+}
+
+.line {
+  height: 100%;
+  background: var(--primary);
+  transform-origin: 0 50%;
+}
+
+.runner {
+  position: absolute;
+  bottom: 3px;
+  font-size: 2.6px;
+}
+
+.backward {
+  transform: scaleX(-1);
+}

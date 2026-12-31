@@ -1,11 +1,14 @@
 import { skillGroups, skillHighlights } from "../../data/skills";
+import Reveal from "../../components/Reveal/Reveal";
+import SectionTitle from "../../components/SectionTitle/SectionTitle";
+import TiltCard from "../../components/TiltCard/TiltCard";
 import styles from "./Skills.module.scss";
 
 function Skills() {
   return (
     <section id="skills" className={styles.skillsSection}>
       <div className="container">
-        <h2 className={styles.sectionTitle}>TECHNICAL SKILLS</h2>
+        <SectionTitle title="Technical skills" />
         <div className={styles.highlightViewport}>
           <div className={styles.highlightTrack}>
             <div className={styles.highlightGroup}>
@@ -26,27 +29,29 @@ function Skills() {
         </div>
 
         <div className={styles.grid}>
-          {skillGroups.map((group) => {
+          {skillGroups.map((group, index) => {
             const Icon = group.icon;
 
             return (
-              <article key={group.title} className={styles.card}>
-                <div className={styles.cardHeader}>
-                  <div className={styles.iconWrap}>
-                    <Icon />
+              <Reveal key={group.title} delay={(index % 3) * 0.1}>
+                <TiltCard className={styles.card} max={5}>
+                  <div className={styles.cardHeader}>
+                    <div className={styles.iconWrap}>
+                      <Icon />
+                    </div>
+
+                    <h3 className={styles.cardTitle}>{group.title}</h3>
                   </div>
 
-                  <h3 className={styles.cardTitle}>{group.title}</h3>
-                </div>
-
-                <div className={styles.tags}>
-                  {group.items.map((item) => (
-                    <span key={item} className={styles.tag}>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </article>
+                  <div className={styles.tags}>
+                    {group.items.map((item) => (
+                      <span key={item} className={styles.tag}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </TiltCard>
+              </Reveal>
             );
           })}
         </div>

@@ -1,0 +1,383 @@
+@use "sass:math";
+@use "sass:list";
+
+// One element per star layer: every star is a shadow, so only the layer's opacity animates.
+@function stars($count, $seed, $color) {
+  $shadows: ();
+  @for $i from 1 through $count {
+    $x: math.div(($i * 377 + $seed * 61) % 1000, 10);
+    $y: math.div(($i * $i * 83 + $i * 211 + $seed * 97) % 720, 10);
+    $shadows: list.append($shadows, #{$x}vw #{$y}vh 0 0 $color, comma);
+  }
+  @return $shadows;
+}
+
+.scene {
+  --night: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  :global(body.light) & {
+    --night: 1;
+  }
+}
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Night sky */
+.night {
+  opacity: var(--night);
+}
+
+.starsSmall,
+.starsMedium,
+.starsLarge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.starsSmall {
+  width: 1.5px;
+  height: 1.5px;
+  box-shadow: stars(70, 1, #dbeafe);
+}
+
+.starsMedium {
+  width: 2.5px;
+  height: 2.5px;
+  box-shadow: stars(34, 5, #ffffff);
+  animation-duration: 2.8s;
+  animation-delay: -1.4s;
+}
+
+.starsLarge {
+  width: 3.5px;
+  height: 3.5px;
+  box-shadow: stars(12, 9, #a5f3fc);
+  animation-duration: 2s;
+  animation-delay: -0.7s;
+}
+
+.shootingStar {
+  position: absolute;
+  top: 12%;
+  left: 78%;
+  width: 130px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffffff, transparent);
+  opacity: 0;
+  animation: shoot 9s ease-in infinite 2s;
+}
+
+.shootingStarLate {
+  top: 5%;
+  left: 46%;
+  animation-duration: 13s;
+  animation-delay: 6s;
+}
+
+/* Sun and moon */
+.sun,
+.moon {
+  position: absolute;
+  top: 12%;
+  left: 11%;
+  width: clamp(64px, 9vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.sun {
+  opacity: calc(1 - var(--night));
+  background: radial-gradient(circle at 38% 34%, #fff3b0, #ffd043 62%, #ffb72b);
+  box-shadow: 0 0 60px 12px rgba(255, 224, 130, 0.65);
+}
+
+.sunRays {
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 236, 160, 0.75) 0 9deg, transparent 9deg 30deg);
+  mask: radial-gradient(circle, transparent 57%, #000 58%, transparent 71%);
+  animation: spin 40s linear infinite;
+}
+
+.moon {
+  opacity: var(--night);
+  background:
+    radial-gradient(circle at 66% 30%, #c9d3e0 0 9%, transparent 10%),
+    radial-gradient(circle at 34% 58%, #c9d3e0 0 13%, transparent 14%),
+    radial-gradient(circle at 68% 70%, #c9d3e0 0 7%, transparent 8%),
+    radial-gradient(circle at 40% 34%, #ffffff, #dfe7f1);
+  box-shadow: 0 0 70px 10px rgba(190, 220, 255, 0.35);
+}
+
+/* Things that fly. Each path is as wide as the sky, so percentages are sky widths. */
+.cloudPath,
+.planePath {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.cloudPath {
+  animation: drift 70s linear infinite;
+}
+
+.cloud {
+  width: clamp(110px, 15vw, 210px);
+  fill: #ffffff;
+  opacity: calc(0.9 - var(--night) * 0.78);
+}
+
+.cloudFar {
+  top: 9%;
+  animation-duration: 95s;
+  animation-delay: -52s;
+
+  .cloud {
+    width: clamp(80px, 9vw, 130px);
+  }
+}
+
+.cloudMiddle {
+  top: 26%;
+  animation-delay: -8s;
+}
+
+.cloudNear {
+  top: 50%;
+  animation-duration: 58s;
+  animation-delay: -47s;
+}
+
+.planePath {
+  top: 71%;
+  animation: glide 24s linear infinite 1s both;
+}
+
+.plane {
+  color: #ffffff;
+  font-size: 28px;
+  filter: drop-shadow(0 4px 4px rgba(7, 89, 133, 0.25));
+  animation: bank 6s ease-in-out infinite;
+}
+
+.balloon {
+  position: absolute;
+  top: 27%;
+  right: 8%;
+  width: clamp(54px, 8vw, 112px);
+  animation: bob 7s ease-in-out infinite;
+}
+
+.balloonBody {
+  fill: #f9735b;
+}
+
+.balloonStripe {
+  fill: #ffd9a0;
+}
+
+.balloonCode {
+  fill: none;
+  stroke: #9a3412;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.balloonRope {
+  stroke: #7c4a21;
+  stroke-width: 2;
+}
+
+.balloonBasket {
+  fill: #a8642d;
+}
+
+.balloonFlame {
+  fill: #ffb020;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+
+/* Ground */
+.hill {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  width: 108%;
+}
+
+// The back and middle hills run past the bottom edge so parallax never uncovers a gap.
+.hillBack {
+  bottom: -20px;
+  height: 230px;
+  fill: var(--hill-back);
+}
+
+.hillMiddle {
+  bottom: -20px;
+  height: 150px;
+  fill: var(--hill-middle);
+}
+
+// Same colour as the About section, so the hero melts into it.
+.hillFront {
+  bottom: -1px;
+  height: 58px;
+  fill: var(--section-alt);
+}
+
+.walkPath {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  width: 100%;
+  animation: walk 46s linear infinite -9s;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.walker {
+  position: relative;
+  display: block;
+  font-size: clamp(5px, 0.65vw, 8px);
+  pointer-events: auto;
+}
+
+.stand,
+.hop {
+  display: block;
+}
+
+.hop {
+  animation: hop 0.6s cubic-bezier(0.3, 0, 0.4, 1);
+}
+
+.heart {
+  position: absolute;
+  top: -8px;
+  right: 10%;
+  z-index: 2;
+  color: #f43f5e;
+  font-size: 22px;
+  opacity: 0;
+  animation: heart 1.1s ease-out;
+}
+
+@media (max-width: 768px) {
+  .sun,
+  .moon {
+    top: 7%;
+    left: 9%;
+  }
+
+  .balloon {
+    top: 11%;
+  }
+
+  .hillBack {
+    height: 180px;
+  }
+
+  .hillMiddle {
+    height: 130px;
+  }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes shoot {
+  0% { opacity: 0; transform: rotate(-32deg) translateX(0); }
+  1% { opacity: 1; }
+  9%, 100% { opacity: 0; transform: rotate(-32deg) translateX(-560px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-32%); }
+  to { transform: translateX(104%); }
+}
+
+@keyframes glide {
+  0% { transform: translate(-12%, 0); }
+  25% { transform: translate(20%, -90px); }
+  45% { transform: translate(46%, -10px); }
+  70%, 100% { transform: translate(108%, -260px); }
+}
+
+@keyframes bank {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(30deg); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-22px) rotate(2.5deg); }
+}
+
+@keyframes flicker {
+  from { transform: scaleY(0.7); }
+  to { transform: scaleY(1.15); }
+}
+
+@keyframes walk {
+  from { transform: translateX(-35%); }
+  to { transform: translateX(105%); }
+}
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  15% { transform: translateY(0) scale(1.08, 0.88); }
+  50% { transform: translateY(-46px) scale(0.96, 1.05) rotate(-6deg); }
+  85% { transform: translateY(0) scale(1.06, 0.92); }
+}
+
+@keyframes heart {
+  0% { opacity: 0; transform: translateY(0) scale(0.4); }
+  25% { opacity: 1; transform: translateY(-26px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-74px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *:not(.walkPath) {
+    animation: none !important;
+  }
+
+  .planePath {
+    display: none;
+  }
+
+  // Frozen rather than removed, so clouds and capybara keep their mid-path positions.
+  .scene .cloudPath,
+  .scene .walkPath {
+    animation: drift 70s linear infinite -30s paused !important;
+  }
+
+  .scene .cloudFar { animation-delay: -52s !important; }
+  .scene .cloudNear { animation-delay: -20s !important; }
+}

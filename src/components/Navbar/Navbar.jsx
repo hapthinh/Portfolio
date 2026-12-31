@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
+import ScrollCapybara from "../ScrollCapybara/ScrollCapybara";
 import styles from "./Navbar.module.scss";
 
 const links = [
@@ -47,7 +49,14 @@ function Navbar({ theme, onToggleTheme }) {
   }, [menuOpen]);
 
   return (
-    <header className={styles.navbar}>
+    <motion.header
+      className={styles.navbar}
+      layoutRoot
+      initial={{ y: "-110%" }}
+      animate={{ y: 0 }}
+      exit={{ y: "-110%" }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+    >
       <div className={`container ${styles.inner}`}>
         <a href="#hero" className={styles.logo}>
           Toby Ha
@@ -62,6 +71,13 @@ function Navbar({ theme, onToggleTheme }) {
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
+                  {active === link.id && (
+                    <motion.span
+                      layoutId="nav-underline"
+                      className={styles.underline}
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
                 </a>
               </li>
             ))}
@@ -82,7 +98,9 @@ function Navbar({ theme, onToggleTheme }) {
           </button>
         </div>
       </div>
-    </header>
+
+      <ScrollCapybara />
+    </motion.header>
   );
 }
 

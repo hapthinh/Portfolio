@@ -1,0 +1,152 @@
+// Sized in em: set font-size on a parent to scale the whole animal.
+.capybara {
+  --fur: rgb(204, 125, 45);
+  --fur-dark: rgb(83, 56, 28);
+  position: relative;
+  z-index: 1;
+  width: 14em;
+  height: 7.5em;
+}
+
+.paused * { animation-play-state: paused !important; }
+.still * { animation: none !important; }
+
+.capyBody {
+  position: relative;
+  z-index: 1;
+  width: 85%;
+  height: 100%;
+  border-radius: 45%;
+  background: linear-gradient(var(--fur), 90%, var(--fur-dark));
+  animation: moveBody 1s linear infinite;
+}
+
+.capyHead {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 7.5em;
+  height: 7em;
+  border-radius: 3.5em;
+  background: var(--fur);
+  box-shadow: -1em 0 var(--fur-dark);
+  animation: moveBody 1s linear infinite;
+}
+
+.capyEar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 2em;
+  height: 2em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(-45deg, var(--fur), 90%, var(--fur-dark));
+}
+
+.capyEar:nth-of-type(2) {
+  left: 5em;
+  background: linear-gradient(25deg, var(--fur), 90%, var(--fur-dark));
+}
+
+.capyEarInner {
+  position: absolute;
+  bottom: 0;
+  left: 0.5em;
+  width: 100%;
+  height: 1em;
+  border-radius: 50%;
+  background: var(--fur-dark);
+  transform: rotate(-45deg);
+}
+
+.capyMouth {
+  position: absolute;
+  bottom: 0;
+  left: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 3.5em;
+  height: 2em;
+  padding: 0.5em;
+  border-radius: 50%;
+  background: var(--fur-dark);
+  box-sizing: border-box;
+}
+
+.capyLips {
+  width: 0.25em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: var(--fur);
+  transform: rotate(-45deg);
+}
+
+.capyLips:nth-child(2) { transform: rotate(45deg); }
+
+.capyEye {
+  position: absolute;
+  bottom: 3.5em;
+  left: 1.5em;
+  width: 2em;
+  height: 0.5em;
+  border-radius: 5em;
+  background: var(--fur-dark);
+  transform: rotate(45deg);
+}
+
+.capyEye:last-child { left: 5.5em; width: 1.75em; transform: rotate(-45deg); }
+
+.capyLegBack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 6em;
+  height: 5em;
+  border-radius: 2em;
+  background: linear-gradient(var(--fur), 95%, var(--fur-dark));
+  animation: moveBody 1s linear infinite;
+}
+
+.capyLeg {
+  position: absolute;
+  bottom: 0;
+  left: 3.25em;
+  z-index: 2;
+  width: 1.75em;
+  height: 3em;
+  border-radius: 0.75em;
+  background: linear-gradient(var(--fur), 80%, var(--fur-dark));
+  box-shadow: inset 0 -0.5em var(--fur-dark);
+  animation: moveLeg 1s linear infinite;
+}
+
+.capyLeg:nth-of-type(3) {
+  left: 0.5em;
+  width: 1.25em;
+  height: 2em;
+  animation: moveLegAlt 1s linear infinite 75ms;
+}
+
+@keyframes moveLeg {
+  0%, 100% { transform: rotate(-45deg) translateX(-5%); }
+  50% { transform: rotate(45deg) translateX(5%); }
+}
+
+@keyframes moveLegAlt {
+  0%, 100% { transform: rotate(45deg); }
+  50% { transform: rotate(-45deg); }
+}
+
+@keyframes moveBody {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capybara * { animation: none !important; }
+}

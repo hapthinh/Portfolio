@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./sections/Hero/Hero";
 import About from "./sections/About/About";
@@ -15,6 +16,7 @@ function App() {
   const { theme, toggleTheme } = useTheme();
   const [showNavbar, setShowNavbar] = useState(false);
   const [loading, setLoading] = useState(true);
+  const finishLoading = useCallback(() => setLoading(false), []);
 
   useEffect(() => {
     if (loading) return;
@@ -35,23 +37,31 @@ function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [loading]);
 
-  return loading ? (
-    <LiquidLoader onFinish={() => setLoading(false)} />
-  ) : (
-    <>
-      {showNavbar && <Navbar theme={theme} onToggleTheme={toggleTheme} />}
+  return (
+    <MotionConfig reducedMotion="user">
+      {!loading && (
+        <>
+          <AnimatePresence>
+            {showNavbar && <Navbar key="navbar" theme={theme} onToggleTheme={toggleTheme} />}
+          </AnimatePresence>
 
-      <main>
-        <Hero theme={theme} onToggleTheme={toggleTheme} />
-        <About />
-        <Skills />
-        <Projects />
-        <MyJourney />
-        <Contact />
-      </main>
+          <main>
+            <Hero theme={theme} onToggleTheme={toggleTheme} />
+            <About />
+            <Skills />
+            <Projects />
+            <MyJourney />
+            <Contact />
+          </main>
 
-      <BackToTop />
-    </>
+          <BackToTop />
+        </>
+      )}
+
+      <AnimatePresence>
+        {loading && <LiquidLoader key="loader" onFinish={finishLoading} />}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }
 

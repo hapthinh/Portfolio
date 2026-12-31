@@ -1,4 +1,54 @@
 .column {
+  position: relative;
   display: flex;
   flex-direction: column;
+  padding-left: 40px;
+
+  &::before,
+  .progress {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 10px;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--chip-border);
+  }
+
+  .progress {
+    background: var(--primary);
+    transform-origin: 50% 0;
+  }
+}
+
+.stop {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  top: 46px;
+  left: -38px;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  background: var(--panel-bg);
+}
+
+@media (max-width: 640px) {
+  .column {
+    padding-left: 26px;
+
+    &::before,
+    .progress {
+      left: 4px;
+    }
+  }
+
+  .dot {
+    left: -30px;
+  }
 }

@@ -1,47 +1,30 @@
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect } from "react";
+import Capybara from "../Capybara/Capybara";
 import styles from "./LiquidLoader.module.scss";
 
 export default function LiquidLoader({ onFinish }) {
-  const [hide, setHide] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const hideTimer = setTimeout(() => setHide(true), 550);
-    const finishTimer = setTimeout(() => onFinish?.(), 850);
-
-    return () => {
-      clearTimeout(hideTimer);
-      clearTimeout(finishTimer);
-    };
+    const finishTimer = setTimeout(() => onFinish?.(), 700);
+    return () => clearTimeout(finishTimer);
   }, [onFinish]);
+
+  // The page is already mounted underneath, so the loader closes like an iris onto it.
+  const exit = reduceMotion ? { opacity: 0 } : { clipPath: "circle(0% at 50% 50%)" };
 
   return (
     <motion.div
       className={styles.wrapper}
       role="status"
       aria-label="Loading portfolio"
-      animate={hide ? { opacity: 0 } : { opacity: 1 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      initial={{ opacity: 1, clipPath: "circle(100% at 50% 50%)" }}
+      exit={exit}
+      transition={{ duration: reduceMotion ? 0.2 : 0.65, ease: [0.76, 0, 0.24, 1] }}
     >
       <div className={styles.capybaraLoader} aria-hidden="true">
-        <div className={styles.capybara}>
-          <div className={styles.capyHead}>
-            <div className={styles.capyEar}>
-              <div className={styles.capyEarInner} />
-            </div>
-            <div className={styles.capyEar} />
-            <div className={styles.capyMouth}>
-              <div className={styles.capyLips} />
-              <div className={styles.capyLips} />
-            </div>
-            <div className={styles.capyEye} />
-            <div className={styles.capyEye} />
-          </div>
-          <div className={styles.capyLegBack} />
-          <div className={styles.capyLeg} />
-          <div className={styles.capyLeg} />
-          <div className={styles.capyBody} />
-        </div>
+        <Capybara />
         <div className={styles.loaderTrack}>
           <div className={styles.loaderLine} />
         </div>
